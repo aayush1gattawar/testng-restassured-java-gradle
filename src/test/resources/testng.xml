@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="API Test Automation Suite" verbose="1" parallel="methods" thread-count="3">
+    
+    <!-- Suite level parameters -->
+    <parameter name="baseUrl" value="https://jsonplaceholder.typicode.com"/>
+    <parameter name="timeout" value="30"/>
+    
+    <!-- Listeners configuration -->
+    <listeners>
+        <listener class-name="utils.TestListener"/>
+    </listeners>
+    
+    <!-- Smoke Test Suite -->
+    <test name="Smoke Tests" preserve-order="true">
+        <parameter name="environment" value="staging"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.ApiTestsWithAllAnnotations"/>
+            <class name="tests.DataProviderTests"/>
+        </classes>
+    </test>
+    
+    <!-- Regression Test Suite -->
+    <test name="Regression Tests">
+        <parameter name="environment" value="production"/>
+        <groups>
+            <run>
+                <include name="regression"/>
+                <include name="negative"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.ApiTestsWithAllAnnotations"/>
+            <class name="tests.NegativeApiTests"/>
+            <class name="tests.FactoryTests"/>
+        </classes>
+    </test>
+    
+    <!-- Factory Test Suite -->
+    <test name="Factory Tests">
+        <classes>
+            <class name="tests.TestFactory"/>
+        </classes>
+    </test>
+    
+</suite>
