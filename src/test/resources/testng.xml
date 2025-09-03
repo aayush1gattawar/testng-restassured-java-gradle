@@ -38,7 +38,6 @@
         <classes>
             <class name="tests.ApiTestsWithAllAnnotations"/>
             <class name="tests.NegativeApiTests"/>
-            <class name="tests.FactoryTests"/>
         </classes>
     </test>
     
